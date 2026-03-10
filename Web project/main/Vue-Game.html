@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vue-Game - Edu-Platform</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg, #0A2540 0%, #2563EB 100%);
+      background-image: url('https://www.transparenttextures.com/patterns/diagmonds.png');
+      color:#f9f9f9;
+      overflow-x:hidden;
+      animation: pageFade 1s ease-in-out;
+    }
+
+    @keyframes pageFade{
+      from{opacity:0;}
+      to{opacity:1;}
+    }
+
+    /* NAVBAR */
+    .navbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:15px 40px;
+      background: rgba(10,37,64,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      position: sticky;
+      top:0;
+      z-index:1000;
+
+      opacity:0;
+      transform: translateY(-20px);
+      animation: navDrop 0.9s ease forwards;
+      animation-delay: 0.1s;
+    }
+
+    @keyframes navDrop{
+      from{opacity:0; transform: translateY(-25px);}
+      to{opacity:1; transform: translateY(0);}
+    }
+
+    .logo{
+      font-size:20px;
+      font-weight:700;
+      letter-spacing:0.5px;
+      color:#fff;
+      cursor:pointer;
+    }
+
+    .logo:hover{color:#93C5FD;}
+
+    .nav-links{
+      display:flex;
+      gap:25px;
+    }
+
+    .nav-links a{
+      color:#fff;
+      text-decoration:none;
+      font-size:15px;
+      padding:8px 14px;
+      border-radius:8px;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .nav-links a:hover{
+      background: rgba(255,255,255,0.15);
+      transform: translateY(-2px);
+    }
+
+    /* MAIN */
+    .main{
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+      min-height: calc(100vh - 160px);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+
+    @keyframes fadeUp{
+      from{opacity:0; transform: translateY(30px);}
+      to{opacity:1; transform: translateY(0);}
+    }
+
+    /* GLASS MESSAGE CARD */
+    .message-card{
+      width: 100%;
+      max-width: 600px;
+      background: rgba(255,255,255,0.05);
+      padding: 35px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      backdrop-filter: blur(12px);
+      text-align: center;
+
+      opacity:0;
+      transform: translateY(25px);
+      animation: fadeUp 0.9s ease forwards;
+      animation-delay: 0.35s;
+    }
+
+    .message-card i{
+      font-size: 34px;
+      margin-bottom: 12px;
+      opacity: 0.9;
+    }
+
+    .message-card h1{
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .message-card p{
+      font-size: 16px;
+      opacity: 0.85;
+    }
+
+    footer{
+      background: rgba(10,37,64,0.95);
+      text-align:center;
+      padding:25px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 40px;
+    }
+
+    @media(max-width: 768px){
+      .navbar{
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">Edu-Platform</div>
+      <div class="nav-links">
+        <a href="Main.html">Home</a>
+        <a href="About.html">About</a>
+        <a href="Contact.html">Contact</a>
+        <a href="Help.html">Help</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main">
+    <div class="message-card">
+  <i class="fa-solid fa-clipboard-list"></i>
+  <h1 id="pageTitle">No assignments yet</h1>
+  <p id="pageSub" style="margin-top:8px; display:none;"></p>
+
+  <div id="quizList" style="margin-top:20px; text-align:left; display:none;"></div>
+  </div>
+  </main>
+
+  <footer>
+    © 2026 Edu-Platform • All rights reserved
+  </footer>
+
+</body>
+  <script>
+  function getQuizzes() {
+    return JSON.parse(localStorage.getItem("edu_quizzes") || "[]");
+  }
+
+  function formatDate(iso) {
+    try {
+      const d = new Date(iso);
+      return d.toLocaleString();
+    } catch {
+      return "";
+    }
+  }
+
+  const quizzes = getQuizzes();
+
+  const pageTitle = document.getElementById("pageTitle");
+  const pageSub = document.getElementById("pageSub");
+  const quizList = document.getElementById("quizList");
+
+  if (quizzes.length === 0) {
+    pageTitle.textContent = "No quizzes yet";
+    pageSub.style.display = "block";
+    pageSub.textContent = "Create a quiz and it will appear here.";
+  } else {
+    pageTitle.textContent = "Your quizzes";
+    pageSub.style.display = "block";
+    pageSub.textContent = "Click a quiz to view details (or start building questions).";
+
+    quizList.style.display = "block";
+
+    quizList.innerHTML = quizzes.map(q => `
+      <a href="quiz-details.html?id=${encodeURIComponent(q.id)}"
+         style="
+           display:block;
+           padding:14px 14px;
+           margin-bottom:12px;
+           border-radius:14px;
+           background: rgba(255,255,255,0.06);
+           border:1px solid rgba(255,255,255,0.12);
+           text-decoration:none;
+           color:#fff;
+           transition: transform .2s, background .2s;
+         "
+         onmouseover="this.style.transform='translateY(-2px)'; this.style.background='rgba(255,255,255,0.10)';"
+         onmouseout="this.style.transform='translateY(0)'; this.style.background='rgba(255,255,255,0.06)';"
+      >
+        <div style="display:flex; justify-content:space-between; gap:12px; align-items:center;">
+          <div style="font-weight:700;">${escapeHtml(q.quizTitle)}</div>
+          <div style="font-size:12px; opacity:.75;">${escapeHtml(q.difficulty || '')}</div>
+        </div>
+        <div style="margin-top:6px; font-size:13px; opacity:.85;">
+          ${escapeHtml(q.subject)} • ${q.timeLimit} min • Pass ${q.passingScore}%
+        </div>
+        <div style="margin-top:6px; font-size:12px; opacity:.65;">
+          Created: ${escapeHtml(formatDate(q.createdAt))}
+        </div>
+      </a>
+    `).join("");
+  }
+
+  // Simple HTML escape (prevents breaking layout if title has < > etc.)
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+  }
+</script>
+
+</html>

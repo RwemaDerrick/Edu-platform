@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOD L3 Dashboard - Edu-Platform</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+    body{
+      background: linear-gradient(135deg, #0A2540 0%, #2563EB 100%);
+      background-image: url('https://www.transparenttextures.com/patterns/diagmonds.png');
+      color:#f9f9f9;
+      overflow-x:hidden;
+      animation: pageFade 1s ease-in-out;
+    }
+    @keyframes pageFade{from{opacity:0;}to{opacity:1;}}
+
+    .navbar{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:15px 40px;
+      background: rgba(10,37,64,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      position: sticky;top:0;z-index:1000;
+      opacity:0;transform: translateY(-20px);
+      animation: navDrop 0.9s ease forwards;
+    }
+    @keyframes navDrop{to{opacity:1;transform:translateY(0);}}
+
+    .logo{font-size:20px;font-weight:700;color:#fff;}
+    .nav-links{display:flex;gap:25px;}
+    .nav-links a{color:#fff;text-decoration:none;padding:8px 14px;border-radius:8px;}
+    .nav-links a:hover{background: rgba(255,255,255,0.15);}
+
+    .main{max-width:1200px;margin:40px auto;padding:0 20px;}
+
+    @keyframes fadeUp{to{opacity:1;transform:translateY(0);}}
+
+    .title{
+      text-align:center;margin-bottom:25px;
+      opacity:0;transform:translateY(25px);
+      animation: fadeUp 0.9s ease forwards;
+    }
+    .title h1{font-size:42px;}
+    .title p{opacity:.85;font-size:18px;}
+
+    /* ===== Progress Tracker ===== */
+    .progress-wrap{
+      max-width:720px;
+      margin:0 auto 45px;
+      padding:16px 18px;
+      border-radius:18px;
+      background: rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.18);
+      opacity:0;transform:translateY(25px);
+      animation: fadeUp 0.9s ease forwards;
+      animation-delay:.3s;
+    }
+
+    .progress-top{
+      display:flex;justify-content:space-between;margin-bottom:10px;
+      font-weight:600;
+    }
+
+    .progress-bar{
+      height:12px;border-radius:999px;
+      background: rgba(255,255,255,0.1);
+      overflow:hidden;
+    }
+
+    .progress-fill{
+      height:100%;width:0%;
+      background: rgba(147,197,253,.85);
+      transition: width .35s ease;
+    }
+
+    .progress-meta{
+      margin-top:8px;font-size:13px;opacity:.85;
+      text-align:center;
+    }
+
+    section{padding-bottom:60px;}
+
+    .topics{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+      gap:25px;
+      opacity:0;transform:translateY(25px);
+      animation: fadeUp 0.9s ease forwards;
+      animation-delay:.45s;
+    }
+
+    .topic-link{text-decoration:none;color:inherit;}
+    .topic-card{
+      background: rgba(255,255,255,0.05);
+      padding:28px;border-radius:20px;
+      box-shadow:0 15px 40px rgba(0,0,0,.15);
+      transition:.3s;cursor:pointer;
+      height:100%;
+    }
+    .topic-card:hover{transform:translateY(-8px);}
+    .topic-icon{font-size:22px;margin-bottom:12px;}
+    .topic-card h3{margin-bottom:8px;}
+
+    footer{
+      background: rgba(10,37,64,.95);
+      text-align:center;padding:25px;
+      border-top:1px solid rgba(255,255,255,.1);
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <nav class="navbar">
+    <div class="logo">Edu-Platform</div>
+    <div class="nav-links">
+      <a href="Main.html" id="homeLink">Home</a>
+      <a href="About.html">About</a>
+      <a href="Contact.html">Contact</a>
+      <a href="Help.html">Help</a>
+    </div>
+  </nav>
+</header>
+
+<main class="main">
+  <div class="title">
+    <h1>SOD Level 3 Dashboard</h1>
+    <p>Select a subject to start learning</p>
+  </div>
+
+  <!-- Progress -->
+  <div class="progress-wrap">
+    <div class="progress-top">
+      <span>Your Progress</span>
+      <span id="progressValue">0%</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-meta" id="progressMeta">0 of 0 subjects opened</div>
+  </div>
+
+  <section>
+    <div class="topics">
+      <a class="topic-link" href="Vue-Game.html"><div class="topic-card"><div class="topic-icon"><i class="fa-brands fa-vuejs"></i></div><h3>Vue.js</h3></div></a>
+      <a class="topic-link" href="javascript.html"><div class="topic-card"><div class="topic-icon"><i class="fa-solid fa-code"></i></div><h3>JavaScript</h3></div></a>
+      <a class="topic-link" href="version-control.html"><div class="topic-card"><div class="topic-icon"><i class="fa-solid fa-code-branch"></i></div><h3>Version Control</h3></div></a>
+      <a class="topic-link" href="website-dev.html"><div class="topic-card"><div class="topic-icon"><i class="fa-solid fa-laptop-code"></i></div><h3>Website Development</h3></div></a>
+      <a class="topic-link" href="uiux.html"><div class="topic-card"><div class="topic-icon"><i class="fa-solid fa-pen-ruler"></i></div><h3>UI / UX</h3></div></a>
+      <a class="topic-link" href="graphics-design.html"><div class="topic-card"><div class="topic-icon"><i class="fa-solid fa-palette"></i></div><h3>Graphics Design</h3></div></a>
+      <a class="topic-link" href="math.html"><div class="topic-card"><div class="topic-icon"><i class="fa-solid fa-calculator"></i></div><h3>Math</h3></div></a>
+      <a class="topic-link" href="ict.html"><div class="topic-card"><div class="topic-icon"><i class="fa-solid fa-network-wired"></i></div><h3>ICT</h3></div></a>
+      <a class="topic-link" href="business.html"><div class="topic-card"><div class="topic-icon"><i class="fa-solid fa-briefcase"></i></div><h3>Business</h3></div></a>
+      <a class="topic-link" href="english.html"><div class="topic-card"><div class="topic-icon"><i class="fa-solid fa-comments"></i></div><h3>English Communication</h3></div></a>
+      <a class="topic-link" href="korean.html"><div class="topic-card"><div class="topic-icon"><i class="fa-solid fa-language"></i></div><h3>Korean Language</h3></div></a>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Edu-Platform • All rights reserved</footer>
+
+<script>
+  const STORAGE_KEY="sod_l3_progress";
+
+  function allSubjects(){
+    return [...document.querySelectorAll(".topic-link")].map(a=>a.href);
+  }
+
+  function load(){
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}');
+  }
+
+  function save(d){localStorage.setItem(STORAGE_KEY,JSON.stringify(d));}
+
+  function render(){
+    const subs=allSubjects();
+    const data=load();
+    const done=subs.filter(h=>data[h]).length;
+    const pct=subs.length?Math.round(done/subs.length*100):0;
+    progressFill.style.width=pct+"%";
+    progressValue.textContent=pct+"%";
+    progressMeta.textContent=`${done} of ${subs.length} subjects opened`;
+  }
+
+  document.querySelectorAll(".topic-link").forEach(a=>{
+    a.addEventListener("click",()=>{
+      const d=load();
+      d[a.href]=true;
+      save(d);
+      render();
+    });
+  });
+
+  render();
+</script>
+
+</body>
+</html>

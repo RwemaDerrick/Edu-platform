@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teacher Dashboard - Edu-Platform</title>
+  <link rel="icon" href="assets/favicon.png">
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background: linear-gradient(135deg, #0A2540 0%, #2563EB 100%);
+      background-image: url('https://www.transparenttextures.com/patterns/diagmonds.png');
+      color:#f9f9f9;
+      overflow-x:hidden;
+      animation: pageFade 1s ease-in-out;
+    }
+
+    @keyframes pageFade{
+      from{opacity:0;}
+      to{opacity:1;}
+    }
+
+    /* NAVBAR */
+    .navbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:15px 40px;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      background: rgba(10,37,64,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+
+      opacity:0;
+      transform: translateY(-20px);
+      animation: navDrop 0.9s ease forwards;
+      animation-delay: 0.1s;
+    }
+
+    @keyframes navDrop{
+      from{opacity:0; transform: translateY(-25px);}
+      to{opacity:1; transform: translateY(0);}
+    }
+
+    .logo{
+      font-size:20px;
+      font-weight:700;
+      letter-spacing:0.5px;
+      color:#fff;
+      cursor:pointer;
+    }
+    .logo:hover{color:#93C5FD;}
+
+    .nav-links{
+      display:flex;
+      gap:25px;
+      align-items:center;
+    }
+
+    .nav-links a{
+      color:#fff;
+      text-decoration:none;
+      font-size:15px;
+      padding:8px 14px;
+      border-radius:8px;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .nav-links a:hover{
+      background: rgba(255,255,255,0.15);
+      transform: translateY(-2px);
+    }
+
+    /* MAIN */
+    .main{
+      max-width:1200px;
+      margin:40px auto;
+      padding:0 20px;
+    }
+
+    @keyframes fadeUp{
+      from{opacity:0; transform: translateY(30px);}
+      to{opacity:1; transform: translateY(0);}
+    }
+
+    /* HEADER PANEL */
+    .dashboard-header{
+      background: rgba(255,255,255,0.06);
+      border-radius: 22px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      backdrop-filter: blur(12px);
+      padding: 26px 26px;
+
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      flex-wrap:wrap;
+
+      opacity:0;
+      transform: translateY(25px);
+      animation: fadeUp 0.9s ease forwards;
+      animation-delay: 0.35s;
+    }
+
+    .dashboard-header h1{
+      font-size: 30px;
+      margin-bottom: 6px;
+    }
+
+    .dashboard-header p{
+      opacity: 0.85;
+    }
+
+    .teacher-badge{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      opacity: 0.95;
+      white-space: nowrap;
+    }
+
+    .teacher-badge i{
+      font-size: 18px;
+    }
+
+    /* QUICK ACTIONS */
+    .section-title{
+      margin: 28px 0 18px;
+      font-size: 20px;
+      opacity: 0;
+
+      transform: translateY(25px);
+      animation: fadeUp 0.9s ease forwards;
+      animation-delay: 0.55s;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+
+      opacity:0;
+      transform: translateY(25px);
+      animation: fadeUp 0.9s ease forwards;
+      animation-delay: 0.7s;
+    }
+
+    .card-link{
+      text-decoration:none;
+      color: inherit;
+      display:block;
+    }
+
+    .card{
+      background: rgba(255,255,255,0.05);
+      padding: 26px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor:pointer;
+      position:relative;
+      overflow:hidden;
+      height: 100%;
+    }
+
+    .card:hover{
+      transform: translateY(-8px);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+    }
+
+    .card::after{
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:0;
+      width:100%;
+      height:3px;
+      background: rgba(147,197,253,0.7);
+      opacity:0.25;
+    }
+
+    .icon{
+      font-size: 22px;
+      margin-bottom: 12px;
+      opacity: 0.95;
+    }
+
+    .card h3{
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .card p{
+      font-size: 14px;
+      opacity: 0.85;
+      line-height: 1.55;
+    }
+
+    /* MINI LIST */
+    .two-col{
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 25px;
+      margin-top: 25px;
+
+      opacity:0;
+      transform: translateY(25px);
+      animation: fadeUp 0.9s ease forwards;
+      animation-delay: 0.9s;
+    }
+
+    .panel{
+      background: rgba(255,255,255,0.05);
+      padding: 22px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      backdrop-filter: blur(12px);
+    }
+
+    .panel h3{
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .list{
+      list-style:none;
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+    }
+
+    .list li{
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      opacity: 0.9;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .list i{
+      margin-top: 3px;
+      opacity: 0.9;
+    }
+
+    .btn-row{
+      display:flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .btn{
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      background: rgba(255,255,255,0.12);
+      color:#fff;
+      border: 1px solid rgba(255,255,255,0.15);
+      transition: transform 0.2s, filter 0.2s;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .btn:hover{
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn-primary{
+      background: linear-gradient(135deg, #2563EB, #1E40AF);
+      border: none;
+    }
+
+    footer{
+      background: rgba(10,37,64,0.95);
+      text-align:center;
+      padding:25px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 60px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 900px){
+      .two-col{grid-template-columns: 1fr;}
+    }
+    @media(max-width: 768px){
+      .navbar{
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px 20px;
+      }
+      .dashboard-header h1{font-size: 26px;}
+    }
+
+    /* ===== Custom Leave Modal (Glass Style) ===== */
+    .modal-overlay{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 2000;
+    }
+
+    .modal-overlay.show{
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal{
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 22px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      padding: 28px 26px;
+      position: relative;
+
+      transform: translateY(18px);
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .modal-overlay.show .modal{
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .modal-close{
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: none;
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .modal-close:hover{
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.14);
+    }
+
+    .modal-icon{
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px auto 14px auto;
+      background: rgba(20,184,166,0.18);
+      border: 1px solid rgba(20,184,166,0.35);
+      font-size: 24px;
+    }
+
+    .modal h2{
+      text-align: center;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .modal p{
+      text-align: center;
+      opacity: 0.85;
+      line-height: 1.6;
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .modal-actions{
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary, .btn-danger{
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.2s ease, filter 0.2s ease, background 0.2s ease;
+      min-width: 140px;
+    }
+
+    .btn-secondary{
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .btn-secondary:hover{
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    .btn-danger{
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
+    }
+
+    .btn-danger:hover{
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    body.modal-open{overflow:hidden;}
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">Edu-Platform</div>
+      <div class="nav-links">
+        <a href="Main.html" id="homeLink">Home</a>
+        <a href="About.html">About</a>
+        <a href="Contact.html">Contact</a>
+        <a href="Help.html">Help</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main">
+
+    <div class="dashboard-header">
+      <div>
+        <h1>Teacher Dashboard</h1>
+        <p>Manage your courses, assignments, and learners in one place.</p>
+      </div>
+
+      <div class="teacher-badge">
+        <i class="fa-solid fa-chalkboard-user"></i>
+        <span>Teacher • Active</span>
+      </div>
+    </div>
+
+    <h2 class="section-title">Quick Actions</h2>
+
+    <section class="grid">
+      <a class="card-link" href="create-course.html">
+        <div class="card">
+          <div class="icon"><i class="fa-solid fa-plus"></i></div>
+          <h3>Create Course</h3>
+          <p>Create new courses and organize content for learners.</p>
+        </div>
+      </a>
+
+      <a class="card-link" href="manage-classes.html">
+        <div class="card">
+          <div class="icon"><i class="fa-solid fa-users"></i></div>
+          <h3>Manage Classes</h3>
+          <p>View class lists, groups, and learners performance.</p>
+        </div>
+      </a>
+
+      <a class="card-link" href="assignments.html">
+        <div class="card">
+          <div class="icon"><i class="fa-solid fa-file-circle-check"></i></div>
+          <h3>Assignments</h3>
+          <p>Create, upload, grade assignments and give feedback.</p>
+        </div>
+      </a>
+
+      <a class="card-link" href="announcements.html">
+        <div class="card">
+          <div class="icon"><i class="fa-solid fa-bullhorn"></i></div>
+          <h3>Announcements</h3>
+          <p>Post updates to your learners and important notices.</p>
+        </div>
+      </a>
+
+      <a class="card-link" href="messages.html">
+        <div class="card">
+          <div class="icon"><i class="fa-solid fa-envelope"></i></div>
+          <h3>Messages</h3>
+          <p>Communicate with learners, reply to questions quickly.</p>
+        </div>
+      </a>
+
+      <a class="card-link" href="teacher-profile.html">
+        <div class="card">
+          <div class="icon"><i class="fa-solid fa-id-badge"></i></div>
+          <h3>Profile</h3>
+          <p>Edit your account details and teaching preferences.</p>
+        </div>
+      </a>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <h3>Today’s Tasks</h3>
+        <ul class="list">
+          <li><i class="fa-solid fa-circle-check"></i> Review new assignment submissions.</li>
+          <li><i class="fa-solid fa-circle-check"></i> Post weekly announcement for learners.</li>
+          <li><i class="fa-solid fa-circle-check"></i> Update course materials for next lesson.</li>
+        </ul>
+
+        <div class="btn-row">
+          <a class="btn btn-primary" href="assignments.html"><i class="fa-solid fa-check"></i> Grade Now</a>
+          <a class="btn" href="announcements.html"><i class="fa-solid fa-bullhorn"></i> Post Update</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Quick Stats</h3>
+        <ul class="list">
+          <li><i class="fa-solid fa-user-group"></i> Active Learners: <strong>120</strong></li>
+          <li><i class="fa-solid fa-book-open"></i> Courses: <strong>6</strong></li>
+          <li><i class="fa-solid fa-file-pen"></i> Pending Grades: <strong>14</strong></li>
+        </ul>
+
+        <div class="btn-row">
+          <a class="btn" href="manage-classes.html"><i class="fa-solid fa-users"></i> View Classes</a>
+          <a class="btn" href="messages.html"><i class="fa-solid fa-envelope"></i> Open Inbox</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Edu-Platform • All rights reserved
+  </footer>
+
+  <!-- Leave Modal -->
+  <div class="modal-overlay" id="leaveOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="leaveTitle" aria-describedby="leaveDesc">
+      <button class="modal-close" id="leaveClose" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="modal-icon">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+
+      <h2 id="leaveTitle">Leave Dashboard?</h2>
+      <p id="leaveDesc">
+        If you go Home now, you’ll leave your teacher dashboard.
+        Do you want to continue?
+      </p>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" id="stayBtn">Stay Here</button>
+        <button class="btn-danger" id="leaveBtn">Leave</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const homeLink = document.getElementById("homeLink");
+    const overlay = document.getElementById("leaveOverlay");
+    const closeBtn = document.getElementById("leaveClose");
+    const stayBtn = document.getElementById("stayBtn");
+    const leaveBtn = document.getElementById("leaveBtn");
+
+    let targetHref = "";
+
+    function openModal(href){
+      targetHref = href;
+      overlay.classList.add("show");
+      overlay.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeModal(){
+      overlay.classList.remove("show");
+      overlay.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      targetHref = "";
+    }
+
+    homeLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      openModal(homeLink.href);
+    });
+
+    stayBtn.addEventListener("click", closeModal);
+    closeBtn.addEventListener("click", closeModal);
+
+    leaveBtn.addEventListener("click", () => {
+      if (targetHref) window.location.href = targetHref;
+    });
+
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && overlay.classList.contains("show")) closeModal();
+    });
+  </script>
+
+</body>
+</html>

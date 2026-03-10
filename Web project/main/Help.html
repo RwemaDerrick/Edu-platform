@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Help</title>
+  <link rel="icon" sizes="16x16" href="assets/favicon.png">
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #0A2540 0%, #2563EB 100%);
+      background-image: url('https://www.transparenttextures.com/patterns/diagmonds.png');
+      color: #f9f9f9;
+      overflow-x: hidden;
+      animation: pageFade 1s ease-in-out;
+    }
+
+    @keyframes pageFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes navDrop {
+      from { transform: translateY(-40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* NAVBAR */
+   .navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background: rgba(10,37,64,0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  animation: navDrop 0.9s ease forwards;
+}
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 15px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255,255,255,0.15);
+      transform: translateY(-2px);
+    }
+
+    .nav-links a.active {
+      background: rgba(255,255,255,0.25);
+      font-weight: 700;
+    }
+
+    .logo {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+    .logo img {
+      height: 40px;
+      width: auto;
+      filter: drop-shadow(0 2px 4px rgba(37, 99, 235, 0.3));
+    }
+
+
+    /* MAIN CONTENT */
+    .main {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+      animation: navDrop 0.9s ease forwards;
+      animation-delay: 0.15s;
+    }
+
+    .title {
+      text-align: center;
+      margin-bottom: 50px;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards;
+      animation-delay: 0.4s;
+    }
+
+    .title h1 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .title p {
+      opacity: 0.8;
+      font-size: 18px;
+    }
+
+    /* FAQ CARDS */
+    .faq-section {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s, box-shadow 0.3s;
+      flex: 1 1 300px;
+      max-width: 500px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.8s; }
+    .card:nth-child(2) { animation-delay: 1s; }
+
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+    }
+
+    .card h2 {
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+
+    .card ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .card li {
+      margin-bottom: 12px;
+      line-height: 1.6;
+      opacity: 0.85;
+    }
+
+    /* CONTACT FORM */
+    .contact {
+      margin-top: 60px;
+      background: rgba(255,255,255,0.05);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      backdrop-filter: blur(12px);
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards;
+      animation-delay: 1.3s;
+    }
+
+    .contact h2 {
+      margin-bottom: 25px;
+      font-size: 28px;
+      text-align: center;
+    }
+
+    .contact label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    .contact input, .contact textarea {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 18px;
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 12px;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+      transition: border 0.3s, background 0.3s;
+    }
+
+    .contact input::placeholder,
+    .contact textarea::placeholder {
+      color: rgba(255,255,255,0.6);
+    }
+
+    .contact input:focus, .contact textarea:focus {
+      border-color: #14B8A6;
+      background: rgba(255,255,255,0.15);
+    }
+
+    .contact button {
+      display: block;
+      margin: 0 auto;
+      padding: 14px 25px;
+      background: #14B8A6;
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.3s, filter 0.3s;
+    }
+
+    .contact button:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.2);
+    }
+
+    /* ANIMATIONS */
+   
+
+    @keyframes fadeUp {
+      from {
+       opacity: 0;
+       transform: translateY(30px);
+     }
+     to {
+    opacity: 1;
+    transform: translateY(0);
+    }
+   }
+
+    /* FOOTER */
+    footer {
+      background: rgba(10,37,64,0.95);
+      color: #fff;
+      text-align: center;
+      padding: 25px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top: 60px;
+      animation: navDrop 0.9s ease forwards;
+      animation-delay: 1.8s;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .title h1 { font-size: 36px; }
+      .title p { font-size: 16px; }
+    }
+
+    @media (max-width: 500px) {
+      .contact input, .contact textarea { font-size: 14px; padding: 12px; }
+    }
+
+    /* Success Notification */
+    .notification {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+      color: #fff;
+      padding: 18px 25px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
+      display: none;
+      align-items: center;
+      gap: 12px;
+      min-width: 300px;
+      z-index: 2000;
+      animation: slideIn 0.4s ease-out;
+    }
+
+    .notification.show {
+      display: flex;
+    }
+
+    .notification i {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .notification-content {
+      flex: 1;
+    }
+
+    .notification-content p {
+      margin: 0;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    .notification-close {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.3s;
+      flex-shrink: 0;
+    }
+
+    .notification-close:hover {
+      background: rgba(255,255,255,0.3);
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(400px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideOut {
+      from {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateX(400px);
+      }
+    }
+
+    .notification.hide {
+      animation: slideOut 0.4s ease-out forwards;
+    }
+
+    @media (max-width: 768px) {
+      .notification {
+        right: 10px;
+        left: 10px;
+        min-width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <img src="assets/favicon.png" alt="Edu-Platform Logo">
+        <span>Edu-Platform</span>
+      </div>
+      <div class="nav-links">
+        <a href="Main.html">Home</a>
+        <a href="About.html">About</a>
+        <a href="Contact.html">Contact</a>
+        <a href="Help.html" class="active">Help</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main">
+    <div class="title">
+      <h1>Help Center</h1>
+      <p>Support for both Learners and Teachers</p>
+      <p></p>
+    </div>
+
+    <section class="faq-section">
+      <div class="card">
+        <h2>For Learners</h2>
+        <ul>
+          <li><strong>How do I enroll in a course?</strong> Go to Courses → Select a course → Click Enroll.</li>
+          <li><strong>How do I track my progress?</strong> Go to Dashboard → Progress section.</li>
+          <li><strong>How do I reset my password?</strong> Go to Login → Forgot Password.</li>
+          <li><strong>How do I contact a teacher?</strong> Use the message feature in the course page.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>For Teachers</h2>
+        <ul>
+          <li><strong>How do I create a course?</strong> Go to Teacher Dashboard → Create Course.</li>
+          <li><strong>How do I upload assignments?</strong> Go to Course → Assignments → Upload.</li>
+          <li><strong>How do I view student progress?</strong> Go to Dashboard → Students.</li>
+          <li><strong>How do I manage my profile?</strong> Go to Profile → Edit.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="contact">
+      <h2>Contact Support</h2>
+      <form id="contactForm">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Your full name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Your email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="How can we help you?" required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+
+    <!-- Success Notification -->
+    <div class="notification" id="successNotification">
+      <i class="fas fa-check-circle"></i>
+      <div class="notification-content">
+        <p>Your message was sent successfully please wait for a short of time</p>
+      </div>
+      <button class="notification-close" onclick="closeNotification()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+  </main>
+
+  <footer>
+    © 2026 Edu-Platform • All rights reserved
+  </footer>
+
+  <script>
+    const contactForm = document.getElementById('contactForm');
+    const successNotification = document.getElementById('successNotification');
+    let notificationTimeout;
+
+    contactForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Get form values
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+
+      // Here you would normally send the data to a server
+      console.log('Message sent:', { name, email, message });
+
+      // Show success notification
+      showSuccessNotification();
+
+      // Reset form
+      contactForm.reset();
+
+      // Focus back on form
+      document.getElementById('name').focus();
+    });
+
+    function showSuccessNotification() {
+      successNotification.classList.remove('hide');
+      successNotification.classList.add('show');
+
+      // Clear any previous timeout
+      if (notificationTimeout) {
+        clearTimeout(notificationTimeout);
+      }
+
+      // Auto-hide after 5 seconds
+      notificationTimeout = setTimeout(() => {
+        closeNotification();
+      }, 5000);
+    }
+
+    function closeNotification() {
+      successNotification.classList.add('hide');
+      successNotification.classList.remove('show');
+
+      if (notificationTimeout) {
+        clearTimeout(notificationTimeout);
+      }
+    }
+  </script>
+</html>

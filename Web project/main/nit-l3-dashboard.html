@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Networking L3 Dashboard - Edu-Platform</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+    body{
+      background: linear-gradient(135deg, #0A2540 0%, #2563EB 100%);
+      background-image: url('https://www.transparenttextures.com/patterns/diagmonds.png');
+      color:#f9f9f9;
+      overflow-x:hidden;
+      animation: pageFade 1s ease-in-out;
+    }
+    @keyframes pageFade{from{opacity:0;}to{opacity:1;}}
+
+    /* NAVBAR */
+    .navbar{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:15px 40px;
+      background: rgba(10,37,64,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      position: sticky;top:0;z-index:1000;
+
+      opacity:0;transform: translateY(-20px);
+      animation: navDrop 0.9s ease forwards;
+      animation-delay: 0.1s;
+    }
+    @keyframes navDrop{
+      from{opacity:0; transform: translateY(-25px);}
+      to{opacity:1; transform: translateY(0);}
+    }
+
+    .logo{font-size:20px;font-weight:700;letter-spacing:0.5px;color:#fff;cursor:pointer;}
+    .logo:hover{color:#93C5FD;}
+
+    .nav-links{display:flex;gap:25px;}
+    .nav-links a{
+      color:#fff;text-decoration:none;font-size:15px;
+      padding:8px 14px;border-radius:8px;
+      transition: background 0.3s, transform 0.3s;
+    }
+    .nav-links a:hover{background: rgba(255,255,255,0.15);transform: translateY(-2px);}
+
+    /* MAIN */
+    .main{max-width:1200px;margin:40px auto;padding:0 20px;}
+
+    @keyframes fadeUp{
+      from{opacity:0; transform: translateY(30px);}
+      to{opacity:1; transform: translateY(0);}
+    }
+
+    .title{
+      text-align:center;margin-bottom:45px;
+      opacity:0;transform: translateY(25px);
+      animation: fadeUp 0.9s ease forwards;
+      animation-delay: 0.35s;
+    }
+    .title h1{font-size:42px;margin-bottom:10px;}
+    .title p{opacity:0.85;font-size:18px;}
+
+    section{padding:10px 0 60px;}
+
+    .topics{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap:25px;
+
+      opacity:0;transform: translateY(25px);
+      animation: fadeUp 0.9s ease forwards;
+      animation-delay: 0.6s;
+    }
+
+    .topic-link{
+      text-decoration:none;
+      color: inherit;
+      display:block;
+    }
+
+    .topic-card{
+      background: rgba(255,255,255,0.05);
+      padding:28px;border-radius:20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      backdrop-filter: blur(12px);
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-align:left;
+      cursor:pointer;
+      position:relative;
+      overflow:hidden;
+      height: 100%;
+    }
+    .topic-card:hover{
+      transform: translateY(-8px);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.25);
+    }
+
+    .topic-icon{font-size:22px;margin-bottom:12px;opacity:0.9;}
+    .topic-card h3{font-size:18px;margin-bottom:8px;}
+    .topic-card p{font-size:14px;opacity:0.85;line-height:1.5;}
+
+    .topic-card::after{
+      content:"";
+      position:absolute;left:0;bottom:0;width:100%;height:3px;
+      background: rgba(147,197,253,0.7);
+      opacity:0.25;
+    }
+
+    footer{
+      background: rgba(10,37,64,0.95);
+      text-align:center;
+      padding:25px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin-top:40px;
+    }
+
+    @media(max-width:768px){
+      .navbar{flex-direction:column;gap:15px;padding:15px 20px;}
+      .title h1{font-size:36px;}
+      .title p{font-size:16px;}
+    }
+
+    /* ===== Custom Modal (Glass Style) ===== */
+    .modal-overlay{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 2000;
+    }
+
+    .modal-overlay.show{
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal{
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 22px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+      padding: 28px 26px;
+      position: relative;
+      transform: translateY(18px);
+      opacity: 0;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .modal-overlay.show .modal{
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .modal-close{
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: none;
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .modal-close:hover{
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.14);
+    }
+
+    .modal-icon{
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px auto 14px auto;
+      background: rgba(20,184,166,0.18);
+      border: 1px solid rgba(20,184,166,0.35);
+      font-size: 24px;
+    }
+
+    .modal h2{
+      text-align: center;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .modal p{
+      text-align: center;
+      opacity: 0.85;
+      line-height: 1.6;
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+
+    .modal-actions{
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary, .btn-danger{
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: transform 0.2s ease, filter 0.2s ease, background 0.2s ease;
+      min-width: 140px;
+    }
+
+    .btn-secondary{
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .btn-secondary:hover{
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    .btn-danger{
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+      color: #fff;
+    }
+
+    .btn-danger:hover{
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    body.modal-open{
+      overflow: hidden;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">Edu-Platform</div>
+      <div class="nav-links">
+        <a href="Main.html" id="homeLink">Home</a>
+        <a href="About.html">About</a>
+        <a href="Contact.html">Contact</a>
+        <a href="Help.html">Help</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main">
+    <div class="title">
+      <h1>Networking Level 3 Dashboard</h1>
+      <p>Select a subject to start learning</p>
+    </div>
+
+    <section>
+      <div class="topics">
+
+        <a class="topic-link" href="uiux.html">
+          <div class="topic-card">
+            <div class="topic-icon"><i class="fa-solid fa-network-wired"></i></div>
+            <h3>Network Fundamentals</h3>
+            <p>Basic networking concepts, topologies, and how data travels across networks.</p>
+          </div>
+        </a>
+
+        <a class="topic-link" href="uiux.html">
+          <div class="topic-card">
+            <div class="topic-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <h3>OSI & TCP/IP Model</h3>
+            <p>The 7 OSI layers, TCP/IP stack, and how protocols work at each layer.</p>
+          </div>
+        </a>
+
+        <a class="topic-link" href="uiux.html">
+          <div class="topic-card">
+            <div class="topic-icon"><i class="fa-solid fa-map-pin"></i></div>
+            <h3>IP Addressing & Subnetting</h3>
+            <p>IPv4, IPv6, subnet masks, CIDR notation, and address planning.</p>
+          </div>
+        </a>
+
+        <a class="topic-link" href="uiux.html">
+          <div class="topic-card">
+            <div class="topic-icon"><i class="fa-solid fa-route"></i></div>
+            <h3>Routing & Switching</h3>
+            <p>Routers, switches, VLANs, static and dynamic routing protocols.</p>
+          </div>
+        </a>
+
+        <a class="topic-link" href="network-devices.html">
+          <div class="topic-card">
+            <div class="topic-icon"><i class="fa-solid fa-server"></i></div>
+            <h3>Network Devices</h3>
+            <p>Hubs, switches, routers, firewalls, access points, and their roles.</p>
+          </div>
+        </a>
+
+        <a class="topic-link" href="wireless.html">
+          <div class="topic-card">
+            <div class="topic-icon"><i class="fa-solid fa-wifi"></i></div>
+            <h3>Wireless Networking</h3>
+            <p>Wi-Fi standards, WLANs, wireless security, and configuration basics.</p>
+          </div>
+        </a>
+
+        <a class="topic-link" href="network-security.html">
+          <div class="topic-card">
+            <div class="topic-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>Network Security</h3>
+            <p>Firewalls, VPNs, threats, intrusion detection, and security best practices.</p>
+          </div>
+        </a>
+
+        <a class="topic-link" href="dns-dhcp.html">
+          <div class="topic-card">
+            <div class="topic-icon"><i class="fa-solid fa-circle-nodes"></i></div>
+            <h3>DNS & DHCP</h3>
+            <p>Domain name resolution, dynamic IP assignment, and server configuration.</p>
+          </div>
+        </a>
+
+        <a class="topic-link" href="network-protocols.html">
+          <div class="topic-card">
+            <div class="topic-icon"><i class="fa-solid fa-tower-broadcast"></i></div>
+            <h3>Network Protocols</h3>
+            <p>HTTP, FTP, SMTP, SSH, Telnet, and how common protocols operate.</p>
+          </div>
+        </a>
+
+        <a class="topic-link" href="linux-cli.html">
+          <div class="topic-card">
+            <div class="topic-icon"><i class="fa-brands fa-linux"></i></div>
+            <h3>Linux & CLI</h3>
+            <p>Linux command line, file system navigation, and network commands.</p>
+          </div>
+        </a>
+
+        <a class="topic-link" href="network-troubleshooting.html">
+          <div class="topic-card">
+            <div class="topic-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+            <h3>Network Troubleshooting</h3>
+            <p>Ping, traceroute, nslookup, Wireshark, and diagnosing network issues.</p>
+          </div>
+        </a>
+
+        <a class="topic-link" href="cloud-networking.html">
+          <div class="topic-card">
+            <div class="topic-icon"><i class="fa-solid fa-cloud"></i></div>
+            <h3>Cloud Networking</h3>
+            <p>Cloud concepts, virtual networks, AWS/Azure basics, and cloud services.</p>
+          </div>
+        </a>
+
+        <a class="topic-link" href="network-cabling.html">
+          <div class="topic-card">
+            <div class="topic-icon"><i class="fa-solid fa-plug"></i></div>
+            <h3>Cabling & Physical Layer</h3>
+            <p>Ethernet cables, fiber optics, connectors, and physical infrastructure.</p>
+          </div>
+        </a>
+
+        <a class="topic-link" href="english.html">
+          <div class="topic-card">
+            <div class="topic-icon"><i class="fa-solid fa-comments"></i></div>
+            <h3>English Communication</h3>
+            <p>Technical documentation, presentations, and professional workplace English.</p>
+          </div>
+        </a>
+
+        <a class="topic-link" href="math.html">
+          <div class="topic-card">
+            <div class="topic-icon"><i class="fa-solid fa-calculator"></i></div>
+            <h3>Math for Networking</h3>
+            <p>Binary, hexadecimal, Boolean logic, and number systems for networking.</p>
+          </div>
+        </a>
+
+        <a class="topic-link" href="network-project.html">
+          <div class="topic-card">
+            <div class="topic-icon"><i class="fa-solid fa-diagram-project"></i></div>
+            <h3>Networking Project</h3>
+            <p>Design, configure, and present a complete small-scale network solution.</p>
+          </div>
+        </a>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Edu-Platform • All rights reserved
+  </footer>
+
+  <!-- Leave Modal -->
+  <div class="modal-overlay" id="leaveOverlay" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="leaveTitle" aria-describedby="leaveDesc">
+      <button class="modal-close" id="leaveClose" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="modal-icon">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+
+      <h2 id="leaveTitle">Leave Dashboard?</h2>
+      <p id="leaveDesc">
+        If you go Home now, your learning session will be paused.
+        Do you want to continue?
+      </p>
+
+      <div class="modal-actions">
+        <button class="btn-secondary" id="stayBtn">Stay Here</button>
+        <button class="btn-danger" id="leaveBtn">Leave</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const homeLink = document.getElementById("homeLink");
+    const overlay = document.getElementById("leaveOverlay");
+    const closeBtn = document.getElementById("leaveClose");
+    const stayBtn = document.getElementById("stayBtn");
+    const leaveBtn = document.getElementById("leaveBtn");
+
+    let targetHref = "";
+
+    function openModal(href){
+      targetHref = href;
+      overlay.classList.add("show");
+      overlay.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+    }
+
+    function closeModal(){
+      overlay.classList.remove("show");
+      overlay.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      targetHref = "";
+    }
+
+    homeLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      openModal(homeLink.href);
+    });
+
+    stayBtn.addEventListener("click", closeModal);
+    closeBtn.addEventListener("click", closeModal);
+
+    leaveBtn.addEventListener("click", () => {
+      if (targetHref) window.location.href = targetHref;
+    });
+
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && overlay.classList.contains("show")) {
+        closeModal();
+      }
+    });
+  </script>
+
+</body>
+</html>

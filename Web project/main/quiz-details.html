@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Details - Edu-Platform</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+
+    body{
+      background: linear-gradient(135deg, #0A2540 0%, #2563EB 100%);
+      background-image: url('https://www.transparenttextures.com/patterns/diagmonds.png');
+      color:#f9f9f9;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      overflow-x:hidden;
+      animation: pageFade 1s ease-in-out;
+    }
+    @keyframes pageFade{from{opacity:0}to{opacity:1}}
+
+    /* NAVBAR */
+    .navbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:15px 40px;
+      background: rgba(10,37,64,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      position: sticky;
+      top:0;
+      z-index:1000;
+    }
+    .logo{font-size:20px;font-weight:700;letter-spacing:0.5px;color:#fff;cursor:pointer}
+    .logo:hover{color:#93C5FD}
+    .nav-links{display:flex;gap:25px}
+    .nav-links a{
+      color:#fff;text-decoration:none;font-size:15px;
+      padding:8px 14px;border-radius:8px;
+      transition: background .3s, transform .3s;
+    }
+    .nav-links a:hover{background: rgba(255,255,255,0.15);transform: translateY(-2px)}
+    .nav-links a.active{background: rgba(255,255,255,0.25);font-weight:700}
+
+    /* CONTENT */
+    .container{
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      flex:1;
+    }
+
+    .back-btn{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 15px;
+      background: rgba(255,255,255,0.08);
+      color:#fff;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      text-decoration:none;
+      transition: all .2s;
+      margin-bottom: 18px;
+      width: fit-content;
+    }
+    .back-btn:hover{transform: translateX(-3px);background: rgba(255,255,255,0.14)}
+
+    .card{
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 18px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+      animation: fadeUp 0.7s ease forwards;
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    @keyframes fadeUp{to{opacity:1;transform: translateY(0)}}
+
+    .top{
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      align-items:flex-start;
+    }
+
+    h1{font-size: 28px; line-height:1.2}
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.14);
+      font-size: 13px;
+      font-weight: 700;
+      opacity:.95;
+      width: fit-content;
+    }
+
+    .meta-grid{
+      margin-top: 14px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .meta{
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+    .meta .k{font-size:12px;opacity:.7;margin-bottom:4px}
+    .meta .v{font-size:14px;font-weight:700}
+
+    .section{
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .section h2{font-size:18px;margin-bottom:8px}
+    .section p{opacity:.85;line-height:1.7}
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 18px;
+    }
+    .btn{
+      border:none;
+      cursor:pointer;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      color:#fff;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      transition: transform .2s, filter .2s, background .2s;
+    }
+    .btn:hover{transform: translateY(-2px);filter: brightness(1.1)}
+    .btn-primary{background: linear-gradient(135deg, #2563EB, #1E40AF)}
+    .btn-secondary{background: rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.18)}
+    .btn-danger{background: rgba(239,68,68,0.24); border:1px solid rgba(239,68,68,0.5)}
+
+    .notice{
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(34,197,94,0.16);
+      border: 1px solid rgba(34,197,94,0.35);
+      display:none;
+      align-items:center;
+      gap:10px;
+      font-weight:600;
+    }
+
+    footer{
+      background: rgba(10,37,64,0.95);
+      text-align:center;
+      padding:25px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    @media(max-width: 768px){
+      .navbar{flex-direction:column;gap:12px;padding:15px 20px}
+      .meta-grid{grid-template-columns: 1fr}
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">Edu-Platform</div>
+      <div class="nav-links">
+        <a href="Main.html">Home</a>
+        <a href="About.html">About</a>
+        <a href="Contact.html">Contact</a>
+        <a href="Help.html">Help</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="container">
+    <!-- Change Vue-Game.html to your quiz list page filename -->
+    <a href="Vue-Game.html" class="back-btn">
+      <i class="fa-solid fa-arrow-left"></i>
+      Back to Quizzes
+    </a>
+
+    <div class="card" id="card">
+      <div class="top">
+        <div>
+          <div class="pill" id="pill">
+            <i class="fa-solid fa-bolt"></i>
+            <span id="difficultyText">Difficulty</span>
+          </div>
+          <h1 id="quizTitle" style="margin-top:10px;">Quiz Title</h1>
+        </div>
+
+        <div class="actions" style="margin-top:0;">
+          <!-- Change create-quiz.html to your create quiz page filename -->
+          <a class="btn btn-primary" id="editBtn" href="create-course.html">
+            <i class="fa-solid fa-pen"></i> Edit
+          </a>
+          <button class="btn btn-danger" id="deleteBtn" type="button">
+            <i class="fa-solid fa-trash"></i> Delete
+          </button>
+        </div>
+      </div>
+
+      <div class="meta-grid" id="metaGrid">
+        <div class="meta">
+          <div class="k">Subject</div>
+          <div class="v" id="subjectText">—</div>
+        </div>
+        <div class="meta">
+          <div class="k">Time Limit</div>
+          <div class="v" id="timeText">—</div>
+        </div>
+        <div class="meta">
+          <div class="k">Passing Score</div>
+          <div class="v" id="passText">—</div>
+        </div>
+        <div class="meta">
+          <div class="k">Shuffle Questions</div>
+          <div class="v" id="shuffleText">—</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Description</h2>
+        <p id="descText">—</p>
+      </div>
+
+      <div class="section">
+        <h2>Dates</h2>
+        <p id="dateText" style="opacity:.75;">—</p>
+      </div>
+
+      <div class="notice" id="notice">
+        <i class="fa-solid fa-check-circle"></i>
+        <span id="noticeText">Done</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2026 Edu-Platform • All rights reserved</footer>
+
+  <script>
+    // -------- storage helpers ----------
+    function getQuizzes() {
+      return JSON.parse(localStorage.getItem("edu_quizzes") || "[]");
+    }
+    function saveQuizzes(quizzes) {
+      localStorage.setItem("edu_quizzes", JSON.stringify(quizzes));
+    }
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+    function formatDate(iso) {
+      try { return new Date(iso).toLocaleString(); } catch { return ""; }
+    }
+
+    // -------- load quiz ----------
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+
+    const quizzes = getQuizzes();
+    const quiz = quizzes.find(q => q.id === id);
+
+    const card = document.getElementById("card");
+
+    const quizTitle = document.getElementById("quizTitle");
+    const subjectText = document.getElementById("subjectText");
+    const timeText = document.getElementById("timeText");
+    const passText = document.getElementById("passText");
+    const shuffleText = document.getElementById("shuffleText");
+    const descText = document.getElementById("descText");
+    const dateText = document.getElementById("dateText");
+    const difficultyText = document.getElementById("difficultyText");
+    const editBtn = document.getElementById("editBtn");
+    const deleteBtn = document.getElementById("deleteBtn");
+    const notice = document.getElementById("notice");
+    const noticeText = document.getElementById("noticeText");
+
+    if (!id || !quiz) {
+      card.innerHTML = `
+        <h1 style="font-size:24px;">Quiz not found</h1>
+        <p style="margin-top:10px; opacity:.85; line-height:1.7;">
+          This quiz may have been deleted, or the link is wrong.
+        </p>
+        <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-secondary" href="Vue-Game.html">
+            <i class="fa-solid fa-arrow-left"></i> Back to Quizzes
+          </a>
+          <a class="btn btn-primary" href="create-quiz.html">
+            <i class="fa-solid fa-plus"></i> Create Quiz
+          </a>
+        </div>
+      `;
+    } else {
+      quizTitle.textContent = quiz.quizTitle || "Untitled Quiz";
+      subjectText.textContent = quiz.subject || "—";
+      timeText.textContent = (quiz.timeLimit ?? "—") + " min";
+      passText.textContent = (quiz.passingScore ?? "—") + "%";
+      shuffleText.textContent = quiz.shuffleQuestions ? "Yes" : "No";
+      descText.textContent = quiz.description || "No description provided.";
+
+      difficultyText.textContent = (quiz.difficulty || "—").toUpperCase();
+
+      const created = quiz.createdAt ? formatDate(quiz.createdAt) : "";
+      const updated = quiz.updatedAt ? formatDate(quiz.updatedAt) : "";
+
+      dateText.innerHTML = `
+        ${created ? "Created: <b>" + escapeHtml(created) + "</b><br>" : ""}
+        ${updated ? "Updated: <b>" + escapeHtml(updated) + "</b>" : (created ? "" : "—")}
+      `;
+
+      // Change create-quiz.html to your filename
+      editBtn.href = "create-course.html?edit=" + encodeURIComponent(quiz.id);
+
+      deleteBtn.addEventListener("click", () => {
+        if (!confirm("Delete this quiz?")) return;
+
+        const remaining = quizzes.filter(q => q.id !== quiz.id);
+        saveQuizzes(remaining);
+
+        notice.style.display = "flex";
+        noticeText.textContent = "Quiz deleted. Returning to list...";
+        setTimeout(() => {
+          window.location.href = "Vue-Game.html";
+        }, 800);
+      });
+    }
+
+    // Active nav link highlight
+    const links = document.querySelectorAll('.nav-links a');
+    links.forEach(link => {
+      try {
+        if (new URL(link.href).pathname === window.location.pathname) link.classList.add('active');
+      } catch {}
+    });
+  </script>
+</body>
+</html>
